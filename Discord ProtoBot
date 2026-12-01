@@ -29,4 +29,19 @@ async def moneda(ctx):
     resultado = random.choice(["Cara", "Cruz"])
     await ctx.send(f"¡La moneda ha caida en: {resultado}!")
 
+@bot.command()
+async def emoji(ctx):
+    emodji = random.choice(["\U0001f600", "\U0001f642", "\U0001F606", "\U0001F923"])
+    await ctx.send(f"{emodji}")
+
+@bot.command()
+async def psw(ctx, quantity):
+    elements = "+-/*!&$#?=@abcdefghijklnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890"
+    password = ""
+
+    for i in range(int(quantity)):
+        password += random.choice(elements)
+
+    await ctx.send(f"{password}")
+
 bot.run("Sas")
